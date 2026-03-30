@@ -1,0 +1,27 @@
+package org.example.paymentservice_sept2025.config;
+
+import com.razorpay.RazorpayClient;
+import com.razorpay.RazorpayException;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class RazorpayConfig {
+
+
+    @Value("${razorpay.key.id}")
+    private String razorpayId;
+
+    @Value("${razorpay.key.secret}")
+    private String razorpaySecret;
+
+    @Bean
+    RazorpayClient getRazorpayClient() {
+        try {
+            return new RazorpayClient(razorpayId, razorpaySecret);
+        }catch (RazorpayException razorpayException) {
+            throw new RuntimeException(razorpayException.getMessage());
+        }
+    }
+}
